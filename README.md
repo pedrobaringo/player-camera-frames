@@ -32,11 +32,24 @@ As a GM, open **Game Settings → Configure Settings → Player Camera Frames �
  
 ---
 
-## 3. Recommended Frame Image Sizing
+
+## 3. Recommended Frame Image Sizing & Template Layout
 
 Foundry camera feeds typically use a **4:3** aspect ratio (or **16:9** if customized):
 
 * **At a 600px wide camera (4:3 default):**
   * The video container is roughly `600px × 450px`.
-  * With horizontal frame overflow, the frame width corresponds to slightly over `600px` (`624px` minimum for a 2% left/right overflow), with extra height below `450px` if your frame includes a bottom banner or nameplate area.
+  * With horizontal frame overflow, the frame width corresponds to slightly over `600px` (`624px` minimum for a 2% left/right overflow), with extra height below `450px` for your bottom banner or nameplate area.
   * Designing frames at high resolution (such as `2×` size while keeping the same proportions) keeps edges sharp when scaled.
+
+### Frame Template Zones
+
+![Frame Template Guide](pedrobaringo/player-camera-frames/blob/main/assets/Template%20Overlay%20individual%20para%20Foundry.png)
+
+* **Center Area (Transparent):** The space occupied by the player's camera feed. Leave this area transparent so the video remains visible.
+* **Side Borders (Black Margins):** The 2% left and right overflow margins that wrap around the outside edges of the video container.
+* **Bottom Banner Area (Yellow Zone):** Space reserved below the video for your nameplate or decorative border.
+  * Extending this area **downward** grows cleanly below the camera feed without covering the video.
+  * Extending this area **upward** overlaps the bottom edge of the video feed.
+  * Making it **shorter** does not affect the video area.
+* **Export Format:** Save your finished overlay as a transparent **PNG** or **WebP** file.
