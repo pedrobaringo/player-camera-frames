@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Configuration Window Layout (ApplicationV2)
+   ========================================================================== */
+
+#player-camera-frames-config.application {
+  z-index: 10000;
+}
+
+#player-camera-frames-config .window-content {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  padding: 0.75rem;
+}
+
+.pcf-config-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  gap: 0.75rem;
+}
+
+.pcf-config-form > p.notes {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.pcf-player-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-right: 0.25rem;
+}
+
+.pcf-player-card {
+  flex: 0 0 auto;
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+}
+
+.pcf-player-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0.2rem 0.25rem;
+  user-select: none;
+}
+
+.pcf-player-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  color: #f7f3e8;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pcf-player-body {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border-light-tertiary, rgba(255, 255, 255, 0.15));
+}
+
+.pcf-shadow-options {
+  margin: 0.25rem 0 0.5rem 0.75rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--color-border-light-tertiary, #555);
+}
+
+.pcf-shadow-options.is-hidden {
+  display: none;
+}
+
+.pcf-config-form .form-footer {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+/* ==========================================================================
+   Camera Frame Overlay & Nameplate (Docked & Popout)
+   ========================================================================== */
+
+/* Prevent the dock or its containers from clipping frame overflow */
+#camera-views:has(.camera-view.pcf-has-frame),
+#camera-views:has(.camera-view.pcf-has-frame) > *,
+#camera-views .camera-view.pcf-has-frame,
+.camera-view.pcf-has-frame {
+  overflow: visible !important;
+}
+
+/* Add bottom spacing when stacked vertically so one frame doesn't cover the next */
+#camera-views.vertical .camera-view.pcf-has-frame,
+#camera-views .camera-view.pcf-has-frame + .camera-view.pcf-has-frame {
+  margin-bottom: 48px;
+}
+
+/* Add side spacing when arranged horizontally in the dock so side overflows don't overlap */
+#camera-views.horizontal .camera-view.pcf-has-frame {
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+/* Elevate the dock and docked camera above the board so overflow isn't hidden underneath */
+#camera-views:has(.camera-view.pcf-has-frame) {
+  z-index: 50 !important;
+}
+
+#camera-views .camera-view.pcf-has-frame {
+  position: relative;
+  z-index: 60 !important;
+}
+
+/* Ensure the resize handle remains clickable and above the frame overlay */
+.camera-view.pcf-has-frame .window-resize-handle {
+  z-index: 80;
+  pointer-events: auto;
+}
+
+/* Keep top-left popout/dock button above action bars and always clickable */
+.camera-view.pcf-has-frame [data-action="popout"],
+.camera-view.pcf-has-frame .popout,
+.camera-view.pcf-has-frame .dock-button {
+  position: relative;
+  z-index: 85 !important;
+  pointer-events: auto !important;
+}
+
+/* Keep control bars transparent without breaking remote user volume/icon layouts */
+.camera-view.pcf-has-frame .bottom,
+.camera-view.pcf-has-frame .control-bar {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  z-index: 70;
+}
+
+/* Hide Foundry's built-in name/role labels so only the custom nameplate shows */
+.camera-view.pcf-has-frame .player-name,
+.camera-view.pcf-has-frame .user-name,
+.camera-view.pcf-has-frame .name,
+.camera-view.pcf-has-frame .tag,
+.camera-view.pcf-has-frame .bottom span:not(:has(i)):not(:has(svg)) {
+  display: none !important;
+}
+
+/* Hide action buttons/links until hovering over the camera view */
+.camera-view.pcf-has-frame .control-bar button,
+.camera-view.pcf-has-frame .control-bar a,
+.camera-view.pcf-has-frame .bottom button,
+.camera-view.pcf-has-frame .bottom a {
+  opacity: 0;
+  pointer-events: none;
+  background: rgba(15, 15, 18, 0.72) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75) !important;
+  border-radius: 4px;
+  transition: opacity 150ms ease;
+}
+
+/* Reveal all action buttons/links on hover with a dark shadow backdrop */
+.camera-view.pcf-has-frame:hover .control-bar button,
+.camera-view.pcf-has-frame:hover .control-bar a,
+.camera-view.pcf-has-frame:hover .bottom button,
+.camera-view.pcf-has-frame:hover .bottom a {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.camera-view.pcf-has-frame .notification-bar {
+  z-index: 70;
+}
+
+.pcf-frame-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: visible !important;
+  container-type: inline-size;
+  z-index: 1;
+}
+
+/* Overflow 2% left and 2% right (104% total width), preserve proportions, and grow downward */
+.pcf-frame-img {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+}
+
+.pcf-nameplate {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8cqw;
+  width: 104%;
+  max-width: 104%;
+  padding: 2px 8px;
+  text-align: center;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-height: 1.15;
+  color: #f7f3e8;
+  font-size: 18px;
+  font-weight: normal;
+  letter-spacing: 0.03em;
+  text-shadow: none;
+  z-index: 75;
+}

@@ -1,0 +1,137 @@
+<div class="pcf-config-form">
+  <p class="notes">Assign a transparent PNG/WebP frame image and optional custom nameplate per player. Leave Nameplate Text blank to automatically use the assigned character's name (or the player's name if none is assigned).</p>
+
+  <div class="pcf-player-list">
+    {{#each players}}
+    <fieldset class="pcf-player-card">
+      <details class="pcf-player-details" {{#if this.expanded}}open{{/if}}>
+        <summary class="pcf-player-summary" style="color: {{this.color}};">
+          <span class="pcf-player-title">{{this.name}}</span>
+          {{#if this.hasFrame}}
+            <span class="pcf-player-badge">Framed</span>
+          {{/if}}
+        </summary>
+
+        <div class="pcf-player-body">
+          <div class="form-group">
+            <label>Frame Image (Transparent PNG/WebP)</label>
+            <div class="form-fields">
+              <file-picker name="players.{{this.id}}.frameImg" type="image" value="{{this.frameImg}}"></file-picker>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Frame Drop Shadow</label>
+            <div class="form-fields">
+              <input type="checkbox" class="pcf-shadow-toggle" name="players.{{this.id}}.frameShadow" {{#if this.frameShadow}}checked{{/if}} />
+            </div>
+          </div>
+
+          <div class="pcf-shadow-options {{#unless this.frameShadow}}is-hidden{{/unless}}">
+            <div class="form-group">
+              <label>Shadow Color</label>
+              <div class="form-fields">
+                <input type="color" name="players.{{this.id}}.frameShadowColor" value="{{this.frameShadowColor}}" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Shadow Opacity (%)</label>
+              <div class="form-fields">
+                <input type="number" name="players.{{this.id}}.frameShadowOpacity" value="{{this.frameShadowOpacity}}" min="0" max="100" step="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Shadow Blur (px)</label>
+              <div class="form-fields">
+                <input type="number" name="players.{{this.id}}.frameShadowBlur" value="{{this.frameShadowBlur}}" min="0" max="100" step="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Shadow Offset X (px)</label>
+              <div class="form-fields">
+                <input type="number" name="players.{{this.id}}.frameShadowOffsetX" value="{{this.frameShadowOffsetX}}" min="-100" max="100" step="1" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Shadow Offset Y (px)</label>
+              <div class="form-fields">
+                <input type="number" name="players.{{this.id}}.frameShadowOffsetY" value="{{this.frameShadowOffsetY}}" min="-100" max="100" step="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Show Custom Nameplate</label>
+            <div class="form-fields">
+              <input type="checkbox" name="players.{{this.id}}.showNameplate" {{#if this.showNameplate}}checked{{/if}} />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nameplate Text (Blank = {{this.defaultLabel}})</label>
+            <div class="form-fields">
+              <input type="text" name="players.{{this.id}}.customName" value="{{this.customName}}" placeholder="{{this.defaultLabel}}" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nameplate Font</label>
+            <div class="form-fields">
+              <select name="players.{{this.id}}.fontFamily">
+                {{#each this.fontOptions}}
+                  <option value="{{this.name}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nameplate Font Size (px at base width)</label>
+            <div class="form-fields">
+              <input type="number" name="players.{{this.id}}.fontSize" value="{{this.fontSize}}" min="8" max="72" step="1" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nameplate Text Color</label>
+            <div class="form-fields">
+              <input type="color" name="players.{{this.id}}.textColor" value="{{this.textColor}}" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nameplate Width (%)</label>
+            <div class="form-fields">
+              <input type="number" name="players.{{this.id}}.maxWidth" value="{{this.maxWidth}}" min="10" max="200" step="1" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nameplate Vertical Offset (% of frame width)</label>
+            <div class="form-fields">
+              <input type="number" name="players.{{this.id}}.bottomOffsetPct" value="{{this.bottomOffsetPct}}" step="0.5" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Nameplate Horizontal Offset (% of frame width, − left / + right)</label>
+            <div class="form-fields">
+              <input type="number" name="players.{{this.id}}.leftOffsetPct" value="{{this.leftOffsetPct}}" step="0.5" />
+            </div>
+          </div>
+        </div>
+      </details>
+    </fieldset>
+    {{/each}}
+  </div>
+
+  <footer class="form-footer">
+    <button type="submit">
+      <i class="fas fa-save"></i> Save Camera Frames
+    </button>
+  </footer>
+</div>
