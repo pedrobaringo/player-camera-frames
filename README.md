@@ -44,7 +44,7 @@ Foundry camera feeds typically use a **4:3** aspect ratio (or **16:9** if custom
 
 ### Frame Template Zones
 
-![Frame Template Guide](![Frame Template Guide](assets/Template%20Overlay%20individual%20para%20Foundry.png))
+![Frame Template Guide](assets/Template%20Overlay%20individual%20para%20Foundry.png)
 
 * **Center Area (Transparent):** The space occupied by the player's camera feed. Leave this area transparent so the video remains visible.
 * **Side Borders (Black Margins):** The 2% left and right overflow margins that wrap around the outside edges of the video container.
