@@ -122,10 +122,49 @@
   z-index: 60 !important;
 }
 
-/* Ensure the resize handle remains clickable and above the frame overlay */
+/* Ensure the resize handle remains clickable and shows a refined corner grip on hover */
 .camera-view.pcf-has-frame .window-resize-handle {
   z-index: 80;
   pointer-events: auto;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.camera-view.pcf-has-frame .window-resize-handle::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 6px 2px 6px 2px;
+  background-color: rgba(15, 15, 18, 0.72);
+  background-image:
+    linear-gradient(
+      135deg,
+      transparent 0%,
+      transparent 44%,
+      rgba(247, 243, 232, 0.92) 44%,
+      rgba(247, 243, 232, 0.92) 52%,
+      transparent 52%,
+      transparent 66%,
+      rgba(247, 243, 232, 0.92) 66%,
+      rgba(247, 243, 232, 0.92) 74%,
+      transparent 74%
+    );
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease, background-color 150ms ease;
+}
+
+.camera-view.pcf-has-frame:hover .window-resize-handle::after {
+  opacity: 1;
+}
+
+.camera-view.pcf-has-frame .window-resize-handle:hover::after {
+  background-color: rgba(25, 25, 30, 0.9);
 }
 
 /* Keep top-left popout/dock button above action bars and always clickable */

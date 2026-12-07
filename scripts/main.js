@@ -1,5 +1,6 @@
 const MODULE_ID = "player-camera-frames";
 const SETTING_KEY = "playerFrames";
+const CLIENT_HIDE_KEY = "hideOverlays";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -162,15 +163,23 @@ function applyFrameToView(viewEl) {
   const userId = viewEl.dataset?.user;
   if (!userId) return;
 
+  const videoContainer = viewEl.querySelector(".video-container");
+  if (!videoContainer) return;
+
+  let overlay = videoContainer.querySelector(".pcf-frame-overlay");
+
+  // Per-client opt-out: hide overlays locally without affecting other players
+  if (game.settings.get(MODULE_ID, CLIENT_HIDE_KEY)) {
+    overlay?.remove();
+    viewEl.classList.remove("pcf-has-frame");
+    return;
+  }
+
   const user = game.users.get(userId);
   if (!user) return;
 
   const allConfigs = game.settings.get(MODULE_ID, SETTING_KEY) || {};
   const cfg = allConfigs[userId];
-  const videoContainer = viewEl.querySelector(".video-container");
-  if (!videoContainer) return;
-
-  let overlay = videoContainer.querySelector(".pcf-frame-overlay");
 
   if (!cfg?.frameImg) {
     overlay?.remove();
@@ -245,6 +254,16 @@ function refreshAllCameraFrames() {
 }
 
 Hooks.once("init", () => {
+  game.settings.register(MODULE_ID, CLIENT_HIDE_KEY, {
+    name: "Hide Camera Frame Overlays",
+    hint: "Disable custom camera frames and nameplates on your screen only. Other players will still see them.",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: () => refreshAllCameraFrames()
+  });
+
   game.settings.register(MODULE_ID, SETTING_KEY, {
     name: "Player Camera Frames Data",
     scope: "world",
