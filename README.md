@@ -1,4 +1,4 @@
-# Player Camera Frames — Tutorial
+# Player Camera Frames
 
 **Player Camera Frames** (`player-camera-frames`) overlays custom transparent border frames and responsive nameplates onto player video feeds in Foundry VTT, working across both the camera dock and popped-out camera windows.
 
@@ -14,8 +14,9 @@
 
 ---
 
-## 2. Configuring Frames & Nameplates
+## 2. Configuring Frames, Nameplates & Player Preferences
 
+### GM Configuration
 As a GM, open **Game Settings → Configure Settings → Player Camera Frames → Configure Player Frames**.
 
 * **Expandable Player Cards**
@@ -29,9 +30,12 @@ As a GM, open **Game Settings → Configure Settings → Player Camera Frames �
   * **Nameplate Text:** Leave blank to automatically use the player's assigned character name (falling back to the player's username if no character is assigned), or enter custom text to override it.
   * **Nameplate Font, Size & Color:** Choose a font family, base font size, and text color. Font size and offsets scale responsively with camera width so nameplates stay aligned when you resize video windows.
   * **Nameplate Width & Offsets:** Adjust the nameplate width percentage, vertical offset, and horizontal offset (negative moves left, positive moves right). Long names wrap naturally at spaces.
- 
----
 
+### Player Opt-Out & Camera Controls
+* **Hide Camera Frame Overlays (Client Setting):** Any player can open **Game Settings → Configure Settings → Player Camera Frames** and check **Hide Camera Frame Overlays** to disable frames and custom nameplates on their own screen without affecting other players.
+* **Controls & Resizing:** Action buttons remain unobtrusive and appear on hover without blocking the top-left pop-out/dock button or altering remote users' volume sliders and icon stacks, while the bottom-right resize handle shows a corner grip on hover.
+
+---
 
 ## 3. Recommended Frame Image Sizing & Template Layout
 
