@@ -92,34 +92,30 @@
    Camera Frame Overlay & Nameplate (Docked & Popout)
    ========================================================================== */
 
-/* Prevent the dock or its containers from clipping frame overflow */
+/* Allow bottom banner/nameplate overflow through dock wrappers without changing alignment */
 #camera-views:has(.camera-view.pcf-has-frame),
 #camera-views:has(.camera-view.pcf-has-frame) > *,
 #camera-views .camera-view.pcf-has-frame,
-.camera-view.pcf-has-frame {
+.camera-view.pcf-has-frame,
+.camera-view.pcf-has-frame .video-container {
   overflow: visible !important;
 }
 
-/* Add bottom spacing when stacked vertically so one frame doesn't cover the next */
-#camera-views.vertical .camera-view.pcf-has-frame,
-#camera-views .camera-view.pcf-has-frame + .camera-view.pcf-has-frame {
-  margin-bottom: 48px;
-}
-
-/* Add side spacing when arranged horizontally in the dock so side overflows don't overlap */
-#camera-views.horizontal .camera-view.pcf-has-frame {
-  margin-left: 6px;
-  margin-right: 6px;
-}
-
-/* Elevate the dock and docked camera above the board so overflow isn't hidden underneath */
+/* Add clean spacing between cameras in a horizontal dock without pushing items off-center */
 #camera-views:has(.camera-view.pcf-has-frame) {
+  column-gap: 14px;
   z-index: 50 !important;
 }
 
 #camera-views .camera-view.pcf-has-frame {
-  position: relative;
   z-index: 60 !important;
+}
+
+/* Only add bottom spacing when the dock is explicitly vertical (left/right side docks) */
+#camera-views.vertical .camera-view.pcf-has-frame,
+#camera-views[data-dock="left"] .camera-view.pcf-has-frame,
+#camera-views[data-dock="right"] .camera-view.pcf-has-frame {
+  margin-bottom: 48px;
 }
 
 /* Ensure the resize handle remains clickable and shows a refined corner grip on hover */
@@ -185,10 +181,12 @@
   z-index: 70;
 }
 
-/* Hide Foundry's built-in name/role labels so only the custom nameplate shows */
+/* Hide Foundry's built-in name/role/title labels so only the custom nameplate shows */
 .camera-view.pcf-has-frame .player-name,
 .camera-view.pcf-has-frame .user-name,
 .camera-view.pcf-has-frame .name,
+.camera-view.pcf-has-frame .title,
+.camera-view.pcf-has-frame .window-title,
 .camera-view.pcf-has-frame .tag,
 .camera-view.pcf-has-frame .bottom span:not(:has(i)):not(:has(svg)) {
   display: none !important;

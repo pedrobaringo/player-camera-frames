@@ -1,6 +1,7 @@
 const MODULE_ID = "player-camera-frames";
 const SETTING_KEY = "playerFrames";
 const CLIENT_HIDE_KEY = "hideOverlays";
+const CLIENT_DOCK_KEY = "showOverlaysInDock";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -175,6 +176,14 @@ function applyFrameToView(viewEl) {
     return;
   }
 
+  // Per-client dock preference: hide overlays inside #camera-views if unchecked
+  const isDocked = Boolean(viewEl.closest("#camera-views"));
+  if (isDocked && !game.settings.get(MODULE_ID, CLIENT_DOCK_KEY)) {
+    overlay?.remove();
+    viewEl.classList.remove("pcf-has-frame");
+    return;
+  }
+
   const user = game.users.get(userId);
   if (!user) return;
 
@@ -256,11 +265,21 @@ function refreshAllCameraFrames() {
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, CLIENT_HIDE_KEY, {
     name: "Hide Camera Frame Overlays",
-    hint: "Disable custom camera frames and nameplates on your screen only. Other players will still see them.",
+    hint: "Disable custom camera frames and nameplates everywhere on your screen only. Other players will still see them.",
     scope: "client",
     config: true,
     type: Boolean,
     default: false,
+    onChange: () => refreshAllCameraFrames()
+  });
+
+  game.settings.register(MODULE_ID, CLIENT_DOCK_KEY, {
+    name: "Show Overlays in Camera Dock",
+    hint: "Show custom frames and nameplates on docked cameras on your screen. Uncheck to show overlays only on popped-out cameras.",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
     onChange: () => refreshAllCameraFrames()
   });
 
